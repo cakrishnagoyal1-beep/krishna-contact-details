@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>CA. Krishna Goyal | Contact</title>
+  <meta name="description" content="Contact card for CA. Krishna Goyal, Partner at Vinod Kumar Gupta & Associates.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f4f5f7;
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 30px 22px 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.08);
+      text-align: center;
+    }
+    .monogram {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      line-height: 1.2;
+      letter-spacing: -.5px;
+    }
+    .role {
+      margin: 8px 0 2px;
+      font-size: 15px;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .firm {
+      margin: 0 auto 24px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #6b7280;
+      max-width: 310px;
+    }
+    .save {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 15px 18px;
+      background: #111827;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+    .save:active { transform: scale(.99); }
+    .links {
+      display: grid;
+      gap: 10px;
+    }
+    .link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 13px;
+      color: #111827;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      background: #fff;
+    }
+    .link:hover { background: #f9fafb; }
+    .footer {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="monogram" aria-hidden="true">KG</div>
+
+    <h1>CA. Krishna Goyal</h1>
+    <div class="role">Partner</div>
+    <div class="firm">Vinod Kumar Gupta &amp; Associates</div>
+
+    <button class="save" type="button" onclick="saveContact()">
+      Save Contact
+    </button>
+
+    <div class="links">
+      <a class="link" href="tel:+919557528175">Call</a>
+      <a class="link" href="https://wa.me/919557528175" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="link" href="mailto:cakrishnagoyal1@gmail.com">Email</a>
+      <a class="link" href="https://www.linkedin.com/in/krishnagoyal15/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://vkgandassociates.com/" target="_blank" rel="noopener">Visit Website</a>
+    </div>
+
+    <div class="footer">Digital Contact Card</div>
+  </main>
+
+  <script>
+    function saveContact() {
+      const vcard =
+`BEGIN:VCARD
+VERSION:3.0
+N:Goyal;Krishna;;CA.;
+FN:CA. Krishna Goyal
+ORG:Vinod Kumar Gupta & Associates
+TITLE:Partner
+TEL;TYPE=CELL:+919557528175
+EMAIL;TYPE=INTERNET:cakrishnagoyal1@gmail.com
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/krishnagoyal15/
+URL:https://vkgandassociates.com/
+END:VCARD`;
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "CA-Krishna-Goyal.vcf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
